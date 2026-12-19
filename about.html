@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - AgriNext</title>
+  <style>
+   /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Section Container with Glass Effect */
+.section {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(30, 41, 59, 0.6); /* Transparent */
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(255, 0, 100, 0.6); /* Red glow */
+  border: 1px solid rgba(255, 0, 124, 0.4);
+  backdrop-filter: blur(12px); /* Glass blur effect */
+  transition: 0.3s;
+}
+
+.section:hover {
+  box-shadow: 0 0 30px rgba(255, 0, 100, 0.9);
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: #f8fafc;
+  margin-bottom: 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ff007c, #ff4d4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(255, 0, 100, 0.6);
+}
+
+h2 {
+  margin-top: 20px;
+  border-left: 4px solid #ff007c;
+  padding-left: 10px;
+}
+
+h3 {
+  color: #ffb3c6;
+}
+
+/* Paragraphs */
+p {
+  margin-bottom: 16px;
+  color: #cbd5e1;
+}
+
+/* List Styling */
+ul {
+  margin: 10px 0 20px 20px;
+  padding: 0;
+}
+
+ul li {
+  margin-bottom: 10px;
+  color: #94a3b8;
+}
+
+ul li::before {
+  content: "•";
+  color: #ff4d4d;
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* Card for Marathi Section */
+.card {
+  background: rgba(15, 23, 42, 0.6);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(255, 0, 100, 0.5);
+  border: 1px solid rgba(255, 0, 124, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* Buttons (if needed later for navigation) */
+.button {
+  background: linear-gradient(90deg, #ff007c, #ff4d4d);
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+  box-shadow: 0 0 15px rgba(255, 0, 100, 0.6);
+}
+
+.button:hover {
+  box-shadow: 0 0 25px rgba(255, 0, 100, 1);
+  opacity: 0.95;
+}
+  </style>
+</head>
+<body>
+
+  <!-- English Section -->
+  <div class="section">
+    <h1>AgriNext: A Comprehensive Farm Management Tool</h1>
+    <p>AgriNext is a powerful tool designed to assist farmers in managing their operations efficiently. 
+    It offers a range of features, including crop analysis, government scheme information, and digital record keeping.</p>
+
+    <h2>Key Features</h2>
+
+    <h3>📷 Scanner</h3>
+    <p>This feature allows you to upload an image of a leaf or soil sample. The system then analyzes the image 
+    to identify any nutrient deficiencies and provides recommended remedies to address them.</p>
+
+    <h3>📑 Schemes</h3>
+    <p>This section provides detailed information on various government schemes available to farmers. 
+    It simplifies the process of understanding and selecting the most suitable scheme for your needs.</p>
+
+    <h3>📊 Record Keeping</h3>
+    <p>The record-keeping feature offers a robust way to manage and track your farm's data.</p>
+    <ul>
+      <li><b>Export and Print:</b> Export your data as CSV or print it directly. Clear all removes all files.</li>
+      <li><b>Your Pages:</b> Access previously saved files easily from the left menu.</li>
+      <li><b>Create a New Page:</b> Start new crop records and manage them efficiently.</li>
+      <li><b>Adding Records:</b>
+        <ul>
+          <li>Date, Crop, Water Used, Fertilizer, Yield, Notes</li>
+          <li>Save new entries with Add Record</li>
+          <li>View them in table format</li>
+        </ul>
+      </li>
+      <li><b>Search and Sort:</b> Quickly search and sort data by crop or yield.</li>
+    </ul>
+  </div>
+
+  <!-- Marathi Section -->
+  <div class="section card">
+    <h1>AgriNext: एक सर्वसमावेशक शेती व्यवस्थापन साधन</h1>
+    <p>AgriNext हे एक शक्तिशाली साधन आहे, जे शेतकऱ्यांना त्यांचे काम कार्यक्षमतेने व्यवस्थापित करण्यास मदत करण्यासाठी तयार केले आहे. 
+    यात पीक विश्लेषण, सरकारी योजनांची माहिती आणि डिजिटल रेकॉर्ड ठेवणे यांसारखी अनेक वैशिष्ट्ये आहेत.</p>
+
+    <h2>प्रमुख वैशिष्ट्ये</h2>
+
+    <h3>📷 स्कॅनर</h3>
+    <p>या वैशिष्ट्याचा उपयोग पानांचे किंवा मातीचे चित्र अपलोड करण्यासाठी होतो. प्रणाली चित्राचे विश्लेषण करून त्यातील पोषक तत्वांची कमतरता ओळखते आणि त्यावर उपाय सुचवते.</p>
+
+    <h3>📑 योजना (Schemes)</h3>
+    <p>हा विभाग शेतकऱ्यांसाठी उपलब्ध असलेल्या विविध सरकारी योजनांची सविस्तर माहिती देतो. 
+    यामुळे तुम्हाला तुमच्या गरजेनुसार सर्वात योग्य योजना समजून घेण्यास आणि निवडण्यास मदत होते.</p>
+
+    <h3>📊 नोंदी ठेवणे (Record Keeping)</h3>
+    <p>नोंदी ठेवण्याचे वैशिष्ट्य तुमच्या शेतीच्या डेटाचे व्यवस्थापन आणि मागोवा घेण्यासाठी एक मजबूत मार्ग प्रदान करते.</p>
+    <ul>
+      <li><b>CSV एक्सपोर्ट आणि प्रिंट:</b> डेटा डाउनलोड किंवा प्रिंट करा. Clear All सर्व नोंदी हटवते.</li>
+      <li><b>तुमची पाने:</b> डावीकडील स्तंभात सर्व सेव्ह केलेली पाने उपलब्ध.</li>
+      <li><b>नवीन पान तयार करा:</b> नवीन नोंदीसाठी पान तयार करा आणि व्यवस्थापित करा.</li>
+      <li><b>नोंदी जोडणे:</b>
+        <ul>
+          <li>तारीख, पीक, पाणी वापर, खत, उत्पादन, नोंदी</li>
+          <li>नोंद जोडा क्लिक करा</li>
+          <li>टेबल तयार करा/पहा</li>
+        </ul>
+      </li>
+      <li><b>शोध आणि क्रमवारी:</b> उत्पादन किंवा पीकानुसार शोधा व क्रमवारी लावा.</li>
+    </ul>
+  </div>
+
+</body>
+</html>

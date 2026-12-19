@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Scheme Recommender for Farmers</title>
+    <style>
+        /* General Body and Layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, lch(22.41% 55.52 328.12), #000); /* Subtle background gradient */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            margin: 0;
+            background: linear-gradient(180deg, lch(22.41% 55.52 328.12), #1a2437 60%, #0f1b2d 100%);
+            
+            
+        }
+        
+        /* Main Container */
+        .main-container {
+            background-color: #0000; /* Solid white background for content */
+            border-radius: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2rem;
+            width: 100%;
+            max-width: 48rem;
+            border: 1px solid rgba(229, 231, 235, 1);
+            background: linear-gradient(
+        to top,
+        rgba(120, 80, 200, 0.12),
+        rgba(26, 36, 55, 0.8)
+    );
+        }
+
+        /* Headings and Text */
+        .text-center {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .text-4xl { font-size: 2.25rem; }
+        .font-bold { font-weight: 700; }
+        .text-gray-800 { color: #1f2937; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-700 { color: #374151; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-sm { font-size: 0.875rem; }
+        .font-medium { font-weight: 500; }
+        .text-center { text-align: center; }
+        .text-gray-500 { color: #6b7280; }
+
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Form Elements - Unified Styling */
+        .form-element {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 0.75rem; /* Unified padding */
+            font-size: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            transition: all 0.2s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.5);
+            box-sizing: border-box; /* Ensures consistent sizing */
+        }
+        .form-element:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 2px #ecfdf5, 0 0 0 4px #22c55e;
+        }
+
+        /* Buttons */
+        .button-group {
+            grid-column: span 1;
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            gap: 1rem; /* Use gap for spacing instead of margins */
+        }
+        @media (min-width: 768px) {
+            .button-group {
+                grid-column: span 2;
+            }
+        }
+        .button {
+            width: 100%;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.375rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+            transform-origin: center center;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+        .button.primary {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+        .button.primary:hover {
+            background-color: #15803d;
+        }
+        .button.primary:focus {
+            box-shadow: 0 0 0 2px #bbf7d0, 0 0 0 4px #22c55e;
+        }
+        .button.secondary {
+            background-color: #d1d5db;
+            color: #1f2937;
+        }
+        .button.secondary:hover {
+            background-color: #9ca3af;
+        }
+        .button.secondary:focus {
+            box-shadow: 0 0 0 2px #e5e7eb, 0 0 0 4px #6b7280;
+        }
+
+        /* Results Area */
+        .results-area {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-y-reverse: 0;
+            margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+            margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+        }
+
+        /* Scheme Card */
+        .scheme-card {
+            background-color: rgba(249, 250, 251, 0.5);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-content-center p-4">
+    <div class="main-container">
+        <div class="text-center">
+            <h1 class="text-4xl font-bold mb-2">Scheme Recommender</h1>
+            <p class="text-gray-600">Find government schemes that match your profile.</p>
+        </div>
+
+        <!-- Input Form -->
+        <form id="schemeForm" class="form-grid">
+            <div>
+                <label for="landHolding" class="block text-sm font-medium text-gray-700">Land Holding Size</label>
+                <select id="landHolding" name="landHolding" required class="form-element">
+                    <option value="">Select...</option>
+                    <option value="small">Small & Marginal (0-2 hectares)</option>
+                    <option value="large">Large (>2 hectares)</option>
+                </select>
+            </div>
+            <div>
+                <label for="cropType" class="block text-sm font-medium text-gray-700">Crop Type</label>
+                <select id="cropType" name="cropType" required class="form-element">
+                    <option value="">Select...</option>
+                    <option value="cereals">Cereals (e.g., Rice, Wheat)</option>
+                    <option value="oilseeds">Oilseeds (e.g., Oil Palm)</option>
+                    <option value="horticulture">Horticulture (e.g., Fruits, Vegetables)</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div>
+                <label for="state" class="block text-sm font-medium text-gray-700">State</label>
+                <select id="state" name="state" required class="form-element">
+                    <option value="">Select...</option>
+                    <option value="haryana">Haryana</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="all-india">All India</option>
+                </select>
+            </div>
+            <div>
+                <label for="age" class="block text-sm font-medium text-gray-700">Age</label>
+                <input type="number" id="age" name="age" required class="form-element" placeholder="e.g., 35">
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="button primary">
+                    Get Recommendations
+                </button>
+                <button type="reset" class="button secondary">
+                    Reset
+                </button>
+            </div>
+        </form>
+
+        <!-- Recommendation Display Area -->
+        <div id="recommendationResults" class="results-area">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Recommended Schemes</h2>
+            <div id="resultsContainer" class="space-y-4">
+                <!-- Recommendations will be dynamically inserted here -->
+                <p class="text-center text-gray-500" id="initialMessage">Please fill the form to see your recommendations.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('schemeForm');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const initialMessage = document.getElementById('initialMessage');
+
+            // API Mock-up: This data would come from a backend API in a real-world scenario.
+            // In the future, this data could be fetched from a Firestore database.
+            // All schemes now have a consistent eligibility object to prevent errors.
+            const schemes = [
+                {
+                    id: 'pm-kisan',
+                    name: 'Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)',
+                    description: 'Provides income support of ₹6,000 per year to eligible land-holding farmer families.',
+                    eligibility: {
+                        landHolding: ['small', 'large'],
+                        cropType: [],
+                        state: ['all-india'],
+                        age: null,
+                    }
+                },
+                {
+                    id: 'pmfby',
+                    name: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)',
+                    description: 'Crop insurance scheme for non-preventable natural risks.',
+                    eligibility: {
+                        landHolding: ['small', 'large'],
+                        cropType: [],
+                        state: ['haryana', 'punjab', 'maharashtra', 'all-india'],
+                        age: null,
+                    }
+                },
+                {
+                    id: 'pm-kmy',
+                    name: 'Pradhan Mantri Kisan Maan Dhan Yojana (PM-KMY)',
+                    description: 'A pension scheme for small and marginal farmers in their old age.',
+                    eligibility: {
+                        landHolding: ['small'],
+                        cropType: [],
+                        state: ['all-india'],
+                        age: { min: 18, max: 40 },
+                    }
+                },
+                {
+                    id: 'aif',
+                    name: 'Agriculture Infrastructure Fund (AIF)',
+                    description: 'A financing facility for post-harvest management and community assets.',
+                    eligibility: {
+                        landHolding: ['small', 'large'],
+                        cropType: [],
+                        state: ['all-india'],
+                        age: null,
+                    }
+                },
+                {
+                    id: 'nmeo-op',
+                    name: 'National Mission on Edible Oils - Oil Palm (NMEO-OP)',
+                    description: 'Promotes oil palm cultivation to make the country self-reliant in edible oils.',
+                    eligibility: {
+                        landHolding: [],
+                        cropType: ['oilseeds'],
+                        state: ['maharashtra', 'haryana'],
+                        age: null,
+                    }
+                },
+            ];
+
+            // Function to render a scheme card
+            function renderScheme(scheme) {
+                return `
+                    <div class="scheme-card">
+                        <h3 class="text-xl font-semibold text-gray-700">${scheme.name}</h3>
+                        <p class="text-gray-600 mt-2">${scheme.description}</p>
+                    </div>
+                `;
+            }
+
+            // The recommendation logic engine
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const formData = new FormData(form);
+                const userProfile = {
+                    landHolding: formData.get('landHolding'),
+                    cropType: formData.get('cropType'),
+                    state: formData.get('state'),
+                    age: parseInt(formData.get('age'), 10),
+                };
+
+                const recommendedSchemes = schemes.filter(scheme => {
+                    // Check if the property exists before calling .includes()
+                    const isLandHoldingMatch = !scheme.eligibility.landHolding.length || scheme.eligibility.landHolding.includes(userProfile.landHolding);
+                    const isStateMatch = !scheme.eligibility.state.length || scheme.eligibility.state.includes(userProfile.state) || scheme.eligibility.state.includes('all-india');
+                    const isCropTypeMatch = !scheme.eligibility.cropType.length || scheme.eligibility.cropType.includes(userProfile.cropType);
+                    
+                    // Logic for age. Check if scheme has age restrictions and if user's age matches.
+                    const isAgeMatch = scheme.eligibility.age === null || 
+                                       (userProfile.age && userProfile.age >= scheme.eligibility.age.min && userProfile.age <= scheme.eligibility.age.max);
+
+                    return isLandHoldingMatch && isStateMatch && isCropTypeMatch && isAgeMatch;
+                });
+
+                resultsContainer.innerHTML = ''; // Clear previous results
+                initialMessage.classList.add('hidden'); // Hide the initial message
+
+                if (recommendedSchemes.length > 0) {
+                    recommendedSchemes.forEach(scheme => {
+                        resultsContainer.innerHTML += renderScheme(scheme);
+                    });
+                } else {
+                    resultsContainer.innerHTML = '<p class="text-center text-gray-500">No schemes found matching your profile. Please check the information or try different options.</p>';
+                }
+            });
+
+            // Reset button functionality
+            form.addEventListener('reset', () => {
+                setTimeout(() => { // Use a timeout to allow the form to reset first
+                    resultsContainer.innerHTML = '';
+                    initialMessage.classList.remove('hidden');
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Record Keeper</title>
+  <style>
+    :root {
+      --bg: #000;
+      --panel: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ring: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+        Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji",
+        "Segoe UI Emoji";
+      color: var(--text);
+      width: 100%;
+    height: 100vh;
+    background: url('backfrm2.png') no-repeat center center/cover;
+    backdrop-filter: blur(10px);
+    background: linear-gradient(180deg, lch(22.41% 55.52 328.12), #1a2437 60%, #0f1b2d 100%);
+    }
+    header {
+      padding: 22px clamp(16px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #1f2937;
+      position: sticky; top: 0; backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(15,23,42,0.8), rgba(15,23,42,0.4));
+    }
+    .title {
+      font-weight: 800; letter-spacing: 0.2px;
+      font-size: clamp(18px, 3vw, 28px);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .title .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+    .muted { color: var(--muted); font-weight: 500; }
+
+    .container { padding: 20px clamp(16px, 3vw, 28px) 40px; max-width: 1100px; margin: 0 auto; }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .row { display: grid; gap: 14px; }
+    .row.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .row.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 900px) { .row.cols-3, .row.cols-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .row.cols-3, .row.cols-4 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    label { font-size: 12px; color: var(--muted); display: inline-block; margin-bottom: 6px; }
+
+    input, select, textarea, button {
+      font: inherit; color: inherit;
+    }
+
+    .field { display: flex; flex-direction: column; }
+
+    .control {
+      background: #0b1327;
+      border: 1px solid #1e293b;
+      border-radius: 12px; padding: 10px 12px;
+      outline: none;
+      transition: box-shadow .2s, border-color .2s, transform .05s;
+    }
+    .control:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+    }
+    .control.invalid { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15); }
+
+    .btn { cursor: pointer; border: 1px solid #1f2937; background: #0f172a; padding: 10px 14px; border-radius: 12px; font-weight: 600; transition: transform .05s, filter .15s, background .2s, border-color .2s; }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: linear-gradient(180deg, #10b981, #059669); border-color: #064e3b; }
+    .btn.info { background: linear-gradient(180deg, #0ea5e9, #0284c7); border-color: #075985; }
+    .btn.warn { background: linear-gradient(180deg, #f59e0b, #d97706); border-color: #92400e; }
+    .btn.ghost { background: #0b1327; }
+    .btn.danger { background: linear-gradient(180deg, #ef4444, #b91c1c); border-color: #7f1d1d; }
+
+    .section { padding: 16px; }
+    .section + .section { border-top: 1px solid #1f2937; }
+    .section h3 { margin: 0 0 12px; font-size: 16px; }
+
+    table { width: 100%; border-collapse: collapse; border-spacing: 0; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1f2937; }
+    th { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+    tbody tr:hover { background: rgba(148,163,184,0.05); }
+
+    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #0b1327; border: 1px solid #1f2937; }
+
+    .right { margin-left: auto; }
+
+    .footer { color: var(--muted); font-size: 12px; text-align: center; padding: 18px; }
+
+    .pill { border-radius: 999px; padding: 8px 12px; border: 1px solid #1f2937; background: #0b1327; display: inline-flex; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title"><span class="dot"></span> Farm Record Keeper <span class="muted" style="font-weight:600">– track crop, water, fertilizer & yield</span></div>
+    <div class="toolbar">
+      <button id="exportCsvBtn" class="btn info">Export CSV</button>
+      <button id="printBtn" class="btn ghost">Print</button>
+      <button id="clearAllBtn" class="btn danger">Clear All</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel section" aria-label="Page Manager">
+      <div class="toolbar" style="gap:12px; flex-wrap:wrap">
+        <div class="pill">
+          <label for="pageSelect">Your Pages</label>
+          <select id="pageSelect" class="control" style="min-width: 220px"></select>
+        </div>
+        <div class="pill">
+          <label for="newPageName">New Page</label>
+          <input id="newPageName" class="control" placeholder="e.g. Kharif 2025" />
+          <button id="addPageBtn" class="btn primary">Create Page</button>
+        </div>
+        <button id="deletePageBtn" class="btn warn">Delete Page</button>
+        <span class="right tag" id="recordCount">0 records</span>
+      </div>
+    </section>
+
+    <section class="panel section" aria-label="Add Record">
+      <h3>Add a new record</h3>
+      <div class="row cols-4">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" class="control" />
+        </div>
+        <div class="field">
+          <label for="crop">Crop</label>
+          <input id="crop" class="control" placeholder="e.g. Paddy" />
+        </div>
+        <div class="field">
+          <label for="water">Water Used (L)</label>
+          <input id="water" type="number" min="0" step="0.01" class="control" placeholder="e.g. 1200" />
+        </div>
+        <div class="field">
+          <label for="fertilizer">Fertilizer (type & qty)</label>
+          <input id="fertilizer" class="control" placeholder="e.g. Urea 5kg" />
+        </div>
+      </div>
+      <div class="row cols-3" style="margin-top: 12px; align-items: end;">
+        <div class="field">
+          <label for="yield">Yield (kg)</label>
+          <input id="yield" type="number" min="0" step="0.01" class="control" placeholder="e.g. 350" />
+        </div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <input id="notes" class="control" placeholder="Optional notes" />
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <div class="toolbar">
+            <button id="addRecordBtn" class="btn primary">Add Record</button>
+            <button id="toggleTableBtn" class="btn">Create / Show Table</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tableSection" class="panel section" aria-label="Records Table" style="display:none;">
+      <div class="toolbar" style="justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <h3 style="margin:0">Records</h3>
+        <div class="toolbar">
+          <input id="search" class="control" placeholder="Search crop, fertilizer, notes..." />
+          <select id="sortBy" class="control">
+            <option value="dateDesc">Newest first</option>
+            <option value="dateAsc">Oldest first</option>
+            <option value="cropAsc">Crop A→Z</option>
+            <option value="yieldDesc">Yield high→low</option>
+            <option value="waterDesc">Water high→low</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow:auto; border-radius: 10px; border: 1px solid #1f2937;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Crop</th>
+              <th>Water (L)</th>
+              <th>Fertilizer</th>
+              <th>Yield (kg)</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer">Tip: Your data is saved in your browser (localStorage). You can export CSV to back it up.</p>
+  </main>
+
+  <script>
+    // --------- Simple persistent store ---------
+    const STORAGE_KEY = 'farm-record-keeper:v1';
+    const $ = (sel) => document.querySelector(sel);
+
+    const store = {
+      data: { pages: {} , currentPage: ''},
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) this.data = JSON.parse(raw);
+        } catch (e) { console.warn('Failed to load', e); }
+        // Initialize default page if none
+        if (!this.data.currentPage || !this.data.pages[this.data.currentPage]) {
+          const defaultName = defaultPageName();
+          this.data.pages[defaultName] = [];
+          this.data.currentPage = defaultName;
+          this.save();
+        }
+      },
+      save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); }
+    };
+
+    function defaultPageName() {
+      const d = new Date();
+      const y = d.getFullYear();
+      return `Season ${y}`;
+    }
+
+    // --------- UI State & Helpers ---------
+    const pageSelect = $('#pageSelect');
+    const newPageName = $('#newPageName');
+    const addPageBtn = $('#addPageBtn');
+    const deletePageBtn = $('#deletePageBtn');
+    const recordCount = $('#recordCount');
+
+    const dateEl = $('#date');
+    const cropEl = $('#crop');
+    const waterEl = $('#water');
+    const fertEl = $('#fertilizer');
+    const yieldEl = $('#yield');
+    const notesEl = $('#notes');
+
+    const addRecordBtn = $('#addRecordBtn');
+    const toggleTableBtn = $('#toggleTableBtn');
+    const tableSection = $('#tableSection');
+    const tbody = $('#tbody');
+
+    const searchEl = $('#search');
+    const sortByEl = $('#sortBy');
+
+    const exportCsvBtn = $('#exportCsvBtn');
+    const printBtn = $('#printBtn');
+    const clearAllBtn = $('#clearAllBtn');
+
+    // Set default date = today
+    dateEl.valueAsDate = new Date();
+
+    store.load();
+    renderPageOptions();
+    renderTable();
+
+    // --------- Page management ---------
+    addPageBtn.addEventListener('click', () => {
+      const name = (newPageName.value || '').trim();
+      if (!name) return shake(newPageName);
+      if (store.data.pages[name]) { alert('Page already exists.'); return; }
+      store.data.pages[name] = [];
+      store.data.currentPage = name;
+      store.save();
+      newPageName.value = '';
+      renderPageOptions();
+      ensureTableVisible();
+    });
+
+    deletePageBtn.addEventListener('click', () => {
+      const name = store.data.currentPage;
+      if (!name) return;
+      if (!confirm(`Delete page "${name}"? This cannot be undone.`)) return;
+      delete store.data.pages[name];
+      // pick another page or recreate default
+      const names = Object.keys(store.data.pages);
+      if (names.length) {
+        store.data.currentPage = names[0];
+      } else {
+        const def = defaultPageName();
+        store.data.pages[def] = [];
+        store.data.currentPage = def;
+      }
+      store.save();
+      renderPageOptions();
+      renderTable();
+    });
+
+    pageSelect.addEventListener('change', () => {
+      store.data.currentPage = pageSelect.value;
+      store.save();
+      renderTable();
+    });
+
+    function renderPageOptions() {
+      const names = Object.keys(store.data.pages);
+      pageSelect.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      pageSelect.value = store.data.currentPage;
+      updateRecordCount();
+    }
+
+    // --------- Records ---------
+    addRecordBtn.addEventListener('click', () => {
+      const rec = collectRecordFromForm();
+      if (!rec) return; // validation failed
+      const page = getCurrentPage();
+      page.push(rec);
+      store.save();
+      clearForm();
+      renderTable();
+      ensureTableVisible();
+    });
+
+    function collectRecordFromForm() {
+      const date = dateEl.value;
+      const crop = cropEl.value.trim();
+      const water = parseFloat(waterEl.value);
+      const fert = fertEl.value.trim();
+      const yld = parseFloat(yieldEl.value);
+      const notes = notesEl.value.trim();
+
+      // simple validation
+      let ok = true;
+      const must = [ [cropEl, crop], [dateEl, date] ];
+      must.forEach(([el, v]) => { toggleInvalid(el, !v); ok = ok && !!v; });
+      // numbers can be optional but if provided, must be >=0
+      const nums = [ [waterEl, waterEl.value], [yieldEl, yieldEl.value] ];
+      nums.forEach(([el, raw]) => { if (raw !== '') toggleInvalid(el, !(+raw >= 0)); });
+      if (!ok) return null;
+
+      return { id: crypto.randomUUID(), date, crop, water: isNaN(water)? null : water, fertilizer: fert, yield: isNaN(yld)? null : yld, notes };
+    }
+
+    function toggleInvalid(el, isInvalid) {
+      el.classList.toggle('invalid', !!isInvalid);
+    }
+
+    function clearForm() {
+      cropEl.value = '';
+      waterEl.value = '';
+      fertEl.value = '';
+      yieldEl.value = '';
+      notesEl.value = '';
+      dateEl.valueAsDate = new Date();
+      [cropEl, waterEl, fertEl, yieldEl, notesEl, dateEl].forEach(el=>el.classList.remove('invalid'));
+    }
+
+    function getCurrentPage() { return store.data.pages[store.data.currentPage]; }
+
+    function updateRecordCount() { recordCount.textContent = `${getCurrentPage().length} records`; }
+
+    // --------- Table ---------
+    toggleTableBtn.addEventListener('click', () => {
+      tableSection.style.display = tableSection.style.display === 'none' ? 'block' : 'none';
+    });
+
+    searchEl.addEventListener('input', renderTable);
+    sortByEl.addEventListener('change', renderTable);
+
+    function renderTable() {
+      const rows = [...getCurrentPage()];
+      const q = (searchEl.value || '').toLowerCase();
+      const filtered = rows.filter(r => !q || [r.crop, r.fertilizer, r.notes].some(x => (x||'').toLowerCase().includes(q)));
+
+      const sortBy = sortByEl.value;
+      filtered.sort((a,b)=>{
+        switch (sortBy) {
+          case 'dateAsc': return (a.date||'').localeCompare(b.date||'');
+          case 'cropAsc': return (a.crop||'').localeCompare(b.crop||'');
+          case 'yieldDesc': return (b.yield??-Infinity) - (a.yield??-Infinity);
+          case 'waterDesc': return (b.water??-Infinity) - (a.water??-Infinity);
+          default: // dateDesc
+            return (b.date||'').localeCompare(a.date||'');
+        }
+      });
+
+      tbody.innerHTML = filtered.map((r, i) => rowHtml(r, i)).join('');
+      updateRecordCount();
+
+      // bind actions
+      tbody.querySelectorAll('[data-action]')?.forEach(btn => {
+        btn.addEventListener('click', (e)=>{
+          const id = e.currentTarget.getAttribute('data-id');
+          const action = e.currentTarget.getAttribute('data-action');
+          if (action === 'delete') return deleteRow(id);
+          if (action === 'edit') return editRow(id);
+          if (action === 'save') return saveRow(id);
+          if (action === 'cancel') return cancelEdit(id);
+        })
+      })
+    }
+
+    function rowHtml(r, idx) {
+      return `<tr data-id="${r.id}">
+        <td>${idx+1}</td>
+        <td>${safe(r.date)}</td>
+        <td>${safe(r.crop)}</td>
+        <td>${r.water ?? ''}</td>
+        <td>${safe(r.fertilizer)}</td>
+        <td>${r.yield ?? ''}</td>
+        <td>${safe(r.notes)}</td>
+        <td>
+          <button class="btn ghost" data-action="edit" data-id="${r.id}">Edit</button>
+          <button class="btn warn" data-action="delete" data-id="${r.id}">Delete</button>
+        </td>
+      </tr>`;
+    }
+
+    function deleteRow(id) {
+      const page = getCurrentPage();
+      const ix = page.findIndex(r => r.id === id);
+      if (ix === -1) return;
+      if (!confirm('Delete this record?')) return;
+      page.splice(ix, 1);
+      store.save();
+      renderTable();
+    }
+
+    function editRow(id) {
+      const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+      const page = getCurrentPage();
+      const r = page.find(x => x.id === id);
+      if (!tr || !r) return;
+      tr.innerHTML = `
+        <td>–</td>
+        <td><input class="control" type="date" value="${safe(r.date)}" data-f="date"></td>
+        <td><input class="control" value="${safe(r.crop)}" data-f="crop"></td>
+        <td><input class="control" type="number" step="0.01" min="0" value="${r.water ?? ''}" data-f="water"></td>
+        <td><input class="control" value="${safe(r.fertilizer)}" data-f="fertilizer"></td>
+        <td><input class="control" type="number" step="0.01" min="0" value="${r.yield ?? ''}" data-f="yield"></td>
+        <td><input class="control" value="${safe(r.notes)}" data-f="notes"></td>
+        <td>
+          <button class="btn primary" data-action="save" data-id="${r.id}">Save</button>
+          <button class="btn" data-action="cancel" data-id="${r.id}">Cancel</button>
+        </td>`;
+    }
+
+    function saveRow(id) {
+      const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+      const page = getCurrentPage();
+      const ix = page.findIndex(x => x.id === id);
+      if (ix === -1 || !tr) return;
+      const inputs = tr.querySelectorAll('[data-f]');
+      const next = { ...page[ix] };
+      inputs.forEach(inp => {
+        const k = inp.getAttribute('data-f');
+        let v = inp.value;
+        if (k === 'water' || k === 'yield') v = v === '' ? null : parseFloat(v);
+        next[k] = v;
+      });
+      if (!next.crop || !next.date) { alert('Date and Crop are required.'); return; }
+      page[ix] = next;
+      store.save();
+      renderTable();
+    }
+
+    function cancelEdit(id) { renderTable(); }
+
+    // --------- Utilities ---------
+    function ensureTableVisible(){ tableSection.style.display = 'block'; }
+
+    function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, (c)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+    function safe(s){ return escapeHtml(s ?? ''); }
+
+    function shake(el){
+      el.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(0)' }
+      ], { duration: 200, iterations: 1 });
+      el.focus();
+    }
+
+    // --------- Export / Print / Clear ---------
+    exportCsvBtn.addEventListener('click', () => {
+      const name = store.data.currentPage.replace(/\s+/g,'_');
+      const rows = getCurrentPage();
+      const header = ['Date','Crop','Water (L)','Fertilizer','Yield (kg)','Notes'];
+      const csvRows = [header.join(',')].concat(rows.map(r=>[
+        r.date,
+        quote(r.crop),
+        r.water ?? '',
+        quote(r.fertilizer),
+        r.yield ?? '',
+        quote(r.notes)
+      ].join(',')));
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${name}.csv`; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    });
+
+    function quote(s){ s = s ?? ''; return /[",\n]/.test(s) ? '"'+String(s).replace(/"/g,'""')+'"' : s; }
+
+    printBtn.addEventListener('click', () => window.print());
+
+    clearAllBtn.addEventListener('click', () => {
+      if (!confirm('Clear ALL pages and data?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      store.load();
+      renderPageOptions();
+      renderTable();
+    });
+  </script>
+</body>
+</html>

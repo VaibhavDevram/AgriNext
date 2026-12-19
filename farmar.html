@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Portal</title>
+  <link rel="stylesheet" href="farm.css">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<body id="back">
+
+  <div id="div1">
+    <img id="img5" src="logo.png" alt="">
+  </div>
+  
+
+  
+  
+  
+  <!-- Button 2 triggers popup -->
+  <div>
+    <button id="but2">
+      <P>SCAN PLANT</P>
+      <img id="img1" src="scan.svg" alt="">
+      
+    </button>
+  </div>
+
+  <div>
+    <button id="but3">
+      <img id="img2" src="pg1 (3).png" alt="">
+    </button>
+  </div>
+
+  <div>
+    <button id="but4">
+      <P>STORE DATA</P>
+      <img id="img3" src="notebook.svg" alt="">
+    </button>
+  </div><br><br><br><br><br><br><br><br>
+
+
+
+  
+
+  <!-- Popup Modal with Page 2 in iframe -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <iframe src="button1.html"></iframe>
+    </div>
+  </div>
+
+ <script>
+  const overlay = document.getElementById("overlay");
+  const popupFrame = overlay.querySelector("iframe");
+
+  // Open popup on button 2
+  document.getElementById("but2").onclick = function () {
+    popupFrame.src = "qcpage.html";  // page for button 2
+    overlay.style.display = "block";
+  };
+
+  document.getElementById("but3").onclick = function () {
+    popupFrame.src = "schemerecomendation.html";  // page for button 2
+    overlay.style.display = "block";
+  };
+
+
+
+
+
+  // Open popup on button 4
+  document.getElementById("but4").onclick = function () {
+    popupFrame.src = "record.html";  // page for button 4
+    overlay.style.display = "block";
+  };
+
+  // Close popup
+  function closePopup() {
+    overlay.style.display = "none";
+    popupFrame.src = ""; // clear iframe (optional)
+  }
+  
+</script>
+
+
+</body>
+</html>

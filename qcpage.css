@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+/* Background matches agrinext.html */
+body {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(120, 80, 200, 0.15), #1a2437 60%, #0f1b2d 100%);
+    overflow: hidden;
+}
+
+/* Main Chat Container with dark fade and blur */
+.chat-container {
+    width: 100%;
+    height: 80vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(26, 36, 55, 0.85),  /* dark top */
+        rgba(15, 27, 45, 0.6)   /* faded bottom */
+    );
+    backdrop-filter: blur(12px);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-size: 20px;
+    overflow-y: auto;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(120,80,200,0.08);
+    background: linear-gradient(180deg, lch(22.41% 55.52 328.12), #1a2437 60%, #0f1b2d 100%);
+}
+
+/* User and AI chat boxes */
+.user-chat-box,
+.ai-chat-box {
+    width: 60%;
+    min-width: 260px;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* User Chat */
+.user-chat-area {
+    width: 100%;
+    padding: 24px;
+    background: linear-gradient(
+        to right,
+        rgba(120, 80, 200, 0.18),
+        rgba(26, 36, 55, 0.8)
+    );
+    color: #e0e7ef;
+    border-radius: 40px 0px 40px 40px;
+    box-shadow: 0 4px 24px rgba(120,80,200,0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+} 
+
+.chooseimg {
+    width: 30%;
+    border-radius: 30px;
+}
+
+/* AI Chat */
+.ai-chat-area {
+    width: 100%;
+    padding: 24px;
+    background: linear-gradient(
+        to right,
+        rgba(120, 80, 200, 0.12),
+        rgba(26, 36, 55, 0.7)
+    );
+    color: #e0e7ef;
+    border-radius: 0px 40px 40px 40px;
+    box-shadow: 0 4px 24px rgba(120,80,200,0.10);
+    position: relative;
+    left: 0;
+}
+
+#userImage {
+    position: absolute;
+    right: 0;
+    filter: drop-shadow(2px 2px 10px #1a2437);
+}
+
+#aiImage {
+    position: absolute;
+    left: 0;
+    filter: drop-shadow(2px 2px 10px #1a2437);
+}
+
+/* Prompt Area (input + button) */
+.prompt-area {
+    width: 100%;
+    height: 20vh;
+    background: linear-gradient(
+        to top,
+        rgba(120, 80, 200, 0.12),
+        rgba(26, 36, 55, 0.8)
+    );
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border-top: 2px solid rgba(120, 80, 200, 0.08);
+}
+
+.prompt-area input {
+    width: 50%;
+    height: 60px;
+    background: rgba(26, 36, 55, 0.7);
+    outline: none;
+    border: 1.5px solid #7850c8;
+    border-radius: 50px;
+    padding: 18px;
+    color: #e0e7ef;
+    font-size: 18px;
+    box-shadow: 0 2px 12px rgba(120,80,200,0.10);
+    transition: border 0.3s;
+}
+
+.prompt-area input:focus {
+    border: 2px solid #7850c8;
+}
+
+.prompt-area button {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7850c8 60%, #1a2437 100%);
+    border: none;
+    box-shadow: 0 2px 12px rgba(120,80,200,0.12);
+    cursor: pointer;
+    transition: background 0.5s, transform 0.3s;
+    color: #fff;
+    font-size: 22px;
+}
+
+.prompt-area button:hover {
+    background: linear-gradient(135deg, #1a2437 60%, #7850c8 100%);
+    transform: scale(1.08);
+}
+
+/* Glowing logo with faint transparent red light */
+.logo {
+    position: relative;
+    display: inline-block;
+}
+
+.logo img {
+    position: relative;
+    width: 100px; /* Adjust as needed */
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Faint transparent red glow around logo */
+.logo::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow: 0 0 40px 10px rgba(255,0,0,0.35);
+    animation: faint-red-glow 2s linear infinite;
+}
+
+@keyframes faint-red-glow {
+    0%,100% { box-shadow: 0 0 40px 10px rgba(255,0,0,0.35); }
+    50% { box-shadow: 0 0 60px 18px rgba(255,0,0,0.18); }
+}
+
+/* Add your image here text styling */
+.add-image-text {
+    width: 100%;
+    text-align: center;
+    color: #ad2e2e;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff007c, #ff4d4d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255, 0, 124, 0.8),
+                 0 0 20px rgba(255, 77, 77, 0.8); /* Red glow */
+    margin-top: 20px;
+}
+
+/* Extras */
+.load {
+    filter: drop-shadow(2px 2px 10px #1a2437);
+}
+
+.choose {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+#image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width:600px) {
+    .chat-container {
+        padding: 10px;
+        border-radius: 12px;
+    }
+    .user-chat-box,
+    .ai-chat-box {
+        width: 95%;
+        min-width: unset;
+        max-width: unset;
+    }
+    .user-chat-area,
+    .ai-chat-area {
+        padding: 12px;
+        font-size: 16px;
+    }
+    .prompt-area input {
+        width: 70%;
+        height: 40px;
+        font-size: 16px;
+        padding: 10px;
+    }
+    .prompt-area button {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+}

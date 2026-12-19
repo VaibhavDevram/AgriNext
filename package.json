@@ -1,0 +1,18 @@
+{
+  "name": "sih-project-2k25-final",
+  "version": "1.0.0",
+  "description": "![image](https://github.com/HoanghoDev/weather/assets/110652388/5268c6a8-87b2-4e32-9af9-d558b57b510d) ![image](https://github.com/HoanghoDev/weather/assets/110652388/396675f5-c1af-4afe-9870-42f3be475cc5)",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

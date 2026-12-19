@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriNext Helpline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container {
+      background: rgba(30, 41, 59, 0.7); /* Transparent dark */
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(255, 0, 124, 0.4); /* Glow effect */
+      backdrop-filter: blur(10px); /* Glassy effect */
+      padding: 2rem;
+      max-width: 900px;
+      margin: 60px auto;
+    }
+
+    /* Header */
+    .container h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ff007c, #ff4d4d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(255, 0, 124, 0.8),
+                   0 0 20px rgba(255, 77, 77, 0.8); /* Red glow */
+    }
+
+    .container p {
+      color: #94a3b8;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* Contact Section */
+    .contacts {
+      background: rgba(15, 23, 42, 0.6); /* Transparent */
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 0 20px rgba(255, 0, 124, 0.2); /* Subtle glow */
+    }
+
+    .contacts h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ff007c;
+      padding-left: 10px;
+      text-shadow: 0 0 8px rgba(255, 0, 124, 0.6); /* Glow */
+    }
+
+    /* Each contact row */
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 77, 77, 0.4);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-item span {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .contact-item a {
+      color: #38bdf8;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.95rem;
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+    }
+
+    .contact-item a:hover {
+      color: #ff4d4d;
+      text-shadow: 0 0 8px rgba(255, 77, 77, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <h1>AgriNext Helpline</h1>
+    <p>For direct communication with our team, please find the relevant contacts below.</p>
+
+    <!-- Team Contacts Section -->
+    <div class="contacts">
+      <h2>Team Contacts</h2>
+
+      <div class="contact-item">
+        <span>Manoj Gaikwad:</span>
+        <a href="mailto:Manojgaik54321@gmail.com">Manojgaik54321@gmail.com</a>
+      </div>
+
+      <div class="contact-item">
+        <span>Vaibhav Dagale:</span>
+        <a href="mailto:vaibhavdagale35@gmail.com">vaibhavdagale35@gmail.com</a>
+      </div>
+
+      <div class="contact-item">
+        <span>Rahul Bhoi:</span>
+        <a href="mailto:rahulbhoi872@gmail.com">rahulbhoi872@gmail.com</a>
+      </div>
+
+      <div class="contact-item">
+        <span>Sharyu Jadhav:</span>
+        <a href="mailto:sharyuj0007@gmail.com">sharyuj0007@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
